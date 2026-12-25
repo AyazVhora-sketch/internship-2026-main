@@ -1,0 +1,2 @@
+import React,{useState} from "react";
+export default function Task2(){const [value,setValue]=useState("");const max=120;return <section className="panel"><h2>Live character counter</h2><textarea maxLength={max} value={value} onChange={e=>setValue(e.target.value)} placeholder="Write a short bio"/><p>{value.length}/{max} characters</p><progress value={value.length} max={max}/></section>}

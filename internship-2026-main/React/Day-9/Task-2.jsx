@@ -1,0 +1,2 @@
+import React,{useState} from "react";
+export default function Task2(){const [page,setPage]=useState(1);const items=Array.from({length:23},(_,i)=>"Record "+(i+1));const size=5;return <section className="panel"><h2>Pagination</h2><ul>{items.slice((page-1)*size,page*size).map(x=><li key={x}>{x}</li>)}</ul><button disabled={page===1} onClick={()=>setPage(p=>p-1)}>Previous</button> Page {page} of {Math.ceil(items.length/size)} <button disabled={page===Math.ceil(items.length/size)} onClick={()=>setPage(p=>p+1)}>Next</button></section>}

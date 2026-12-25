@@ -1,0 +1,2 @@
+import React,{useState} from "react";
+export default function Task2(){const [open,setOpen]=useState(false);return <section className="panel"><h2>Accessible responsive navigation pattern</h2><button aria-expanded={open} aria-controls="demo-nav" onClick={()=>setOpen(v=>!v)}>{open?"Close":"Open"} menu</button><nav id="demo-nav" hidden={!open}><ul>{["Overview","Lessons","Assignments","Contact"].map(x=><li key={x}><a href={"#"+x.toLowerCase()}>{x}</a></li>)}</ul></nav></section>}

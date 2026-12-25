@@ -1,0 +1,2 @@
+import React from "react";
+export default function Task1(){const cards=["Responsive grid","Readable spacing","Mobile-first layout"];return <section className="panel"><h2>Responsive layout exercise</h2><div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(min(100%,180px),1fr))",gap:16}}>{cards.map((x,i)=><article key={x} style={{padding:20,border:"1px solid #aaa",borderRadius:12}}><strong>0{i+1}</strong><h3>{x}</h3><p>This card adapts to the available width.</p></article>)}</div></section>}

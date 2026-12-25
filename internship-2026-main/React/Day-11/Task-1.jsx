@@ -1,0 +1,3 @@
+import React,{useEffect,useState} from "react";
+function useWindowWidth(){const [width,setWidth]=useState(window.innerWidth);useEffect(()=>{const update=()=>setWidth(window.innerWidth);window.addEventListener("resize",update);return()=>window.removeEventListener("resize",update)},[]);return width}
+export default function Task1(){const width=useWindowWidth();return <section className="panel"><h2>Custom hook: window width</h2><p>Current viewport width: {width}px</p><p>{width<600?"Small screen":"Large screen"}</p></section>}

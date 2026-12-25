@@ -1,0 +1,3 @@
+import React,{useMemo,useState} from "react";
+const data=["Keyboard","Laptop","Monitor","Mouse","Webcam","Headphones"];
+export default function Task1(){const [q,setQ]=useState(""),[sort,setSort]=useState("asc");const shown=useMemo(()=>data.filter(x=>x.toLowerCase().includes(q.toLowerCase())).sort((a,b)=>sort==="asc"?a.localeCompare(b):b.localeCompare(a)),[q,sort]);return <section className="panel"><h2>Search, filter and sort catalogue</h2><input value={q} onChange={e=>setQ(e.target.value)} placeholder="Search products"/><select value={sort} onChange={e=>setSort(e.target.value)}><option value="asc">A–Z</option><option value="desc">Z–A</option></select><ul>{shown.map(x=><li key={x}>{x}</li>)}</ul><p>{shown.length} results</p></section>}

@@ -1,0 +1,3 @@
+import React,{createContext,useContext,useState} from "react";
+const Theme=createContext(null);function Panel(){const {dark,toggle}=useContext(Theme);return <div style={{padding:20,background:dark?"#222":"#eee",color:dark?"white":"#222"}}><p>{dark?"Dark":"Light"} theme</p><button onClick={toggle}>Toggle theme</button></div>}
+export default function Task2(){const [dark,setDark]=useState(false);return <section className="panel"><h2>Theme context</h2><Theme.Provider value={{dark,toggle:()=>setDark(x=>!x)}}><Panel/></Theme.Provider></section>}

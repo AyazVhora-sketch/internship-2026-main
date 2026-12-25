@@ -1,0 +1,2 @@
+import React,{useRef,useState} from "react";
+export default function Task2(){const [text,setText]=useState("");const input=useRef(null);return <section className="panel"><h2>useRef focus control</h2><input ref={input} value={text} onChange={e=>setText(e.target.value)} placeholder="Enter a note"/><button onClick={()=>input.current?.focus()}>Focus input</button><p>Preview: {text||"—"}</p></section>}
